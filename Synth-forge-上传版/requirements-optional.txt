@@ -1,0 +1,7 @@
+# Optional external / copyleft / heavy packages (excluded from default MIT bundle)
+# M4 Metabolic Model (GPL-3.0)
+# cobra>=0.29.0
+# D1 PDF Export (requires GTK runtime on Windows)
+# weasyprint>=62.0
+# M11 Assembly planner enhancement (built-in overlap fallback works without it)
+# dnaweaver>=1.0.0

@@ -1,0 +1,35 @@
+LOCUS       pSynth_GFP_v1             961 bp    DNA     circular SYN 01-DEC-2026
+DEFINITION  Synthetic reporter plasmid demo fixture (Infinity Workbench).
+ACCESSION   SYNTH_DEMO_01
+VERSION     SYNTH_DEMO_01.1
+KEYWORDS    synthetic-biology; demo.
+SOURCE      synthetic construct
+  ORGANISM  synthetic construct
+FEATURES             Location/Qualifiers
+     promoter        1..35
+                     /label="synP-01"
+     RBS             36..53
+                     /label="synRBS-01"
+     CDS             54..629
+                     /label="synReporter-01"
+     terminator      630..709
+                     /label="synTerm-01"
+ORIGIN
+        1 ttgacagcta gctcagtcct aggtataatg ctagcagaga ggagaaatac tagatggcga
+       61 gcaaactgat cgtgaacggc accaaatttg aagcggaagg ctttcgcctg gaaggcccgc
+      121 tgacccatgg cgatgtgagc accctgaaac tgaccgaaga tggcagcagc ctggaaaccg
+      181 tgaacgaact gaccgtgaaa ctggaaggca acgatgtgga agatctgctg gaactggtga
+      241 gcgaactggg cgatctgagc gtgaccaaag gcgatctgaa actgaccgat aaagcgagcg
+      301 aactggtgac cgcgctgctg aaagaactga ccggccgcaa agtgagcggc aaactgaccc
+      361 tgaccgtgaa actggaaggc gatagcgtgg atctgaaact gaccaaaggc gcgagcaccc
+      421 tgaaagaact gaccggcaaa ctgagcggca aactggaact gaccgataaa ctggcgaccc
+      481 tggcgctgga actggatgcg agcaccggca aactgctgaa actgaccgcg agcctggata
+      541 aactgaccgg caaactgctg accaaactgg aaggcagcga actgggcagc accctggtga
+      601 aactgctgga actgagcggc aaactgtaac caggcatcaa ataaaacgaa aggctcagtc
+      661 gaaagactgg gcctttcgtt ttatctgttg tttgtcggtg aacgctctcg ctagctagtc
+      721 atcgatcgat cgatgctagc tagcatgcat gcatgcgatc gtagctagct agcgatcgat
+      781 gctagcatcg atcgatcgat gctagcatgc atgctagcta gcgatcgatc gatgctagct
+      841 agctagcatc gatcgatcga tgctagcatg catgcatgcg atcgtagcta gctagcgatc
+      901 gatgctagca tcgatcgatc gatgctagca tgcatgctag ctagcgatcg atcgatgcta
+      961 g
+//

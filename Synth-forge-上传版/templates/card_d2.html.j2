@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>A4 实验卡 - {{ construct.name }}</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif; color: #0f172a; margin: 20px; font-size: 12.5px; }
+  .header { border-bottom: 2px solid #0284c7; padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+  .header h1 { font-size: 20px; margin: 0; color: #0369a1; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; }
+  .box small { color: #64748b; display: block; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 12px; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 8px; text-align: left; }
+  th { background: #f1f5f9; }
+  .seq-block { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; white-space: pre; line-height: 1.45; overflow-x: auto; }
+  .sign-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; padding-top: 12px; border-top: 1px dashed #94a3b8; }
+  .sign-cell { border-bottom: 1px solid #334155; padding-bottom: 22px; font-size: 12px; color: #475569; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>Infinity Workbench · A4 湿实验卡 (D2)</h1>
+    <span>生成日期：{{ generated_at }}</span>
+  </div>
+
+  <div class="grid">
+    <div class="box"><small>构建体名称</small><strong>{{ construct.name }}</strong></div>
+    <div class="box"><small>拓扑形态</small><strong>{{ "环状质粒 (Circular)" if construct.is_circular else "线性片段 (Linear)" }}</strong></div>
+    <div class="box"><small>总长度</small><strong>{{ length_bp }} bp</strong></div>
+    <div class="box"><small>GC 含量</small><strong>{{ gc_percent }}%</strong></div>
+  </div>
+
+  <h3>注释特征 (Features)</h3>
+  <table>
+    <thead><tr><th>名称</th><th>类型</th><th>起始 (1-based)</th><th>结束</th><th>方向</th></tr></thead>
+    <tbody>
+      {% for f in construct.features %}
+      <tr><td>{{ f.name }}</td><td>{{ f.type }}</td><td>{{ f.start }}</td><td>{{ f.end }}</td><td>{{ "+" if f.strand >= 0 else "-" }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3>60 bp 分块参考序列</h3>
+  <div class="seq-block">{{ chunked_sequence }}</div>
+
+  <div class="sign-row">
+    <div class="sign-cell">实验设计人 / 日期：</div>
+    <div class="sign-cell">复核人 / 日期：</div>
+    <div class="sign-cell">测序验证结论：</div>
+  </div>
+</body>
+</html>

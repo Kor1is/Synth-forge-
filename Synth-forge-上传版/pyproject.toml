@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infinity-workbench"
+version = "1.1.0"
+description = "Local, single-user synthetic biology workbench built with Streamlit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Infinity Workbench contributors"}]
+keywords = ["synthetic-biology", "streamlit", "bioinformatics", "local-first"]
+dependencies = [
+  "streamlit>=1.40.0",
+  "pandas>=2.2.0",
+  "numpy>=2.0.0",
+  "matplotlib>=3.9.0",
+  "biopython>=1.84",
+  "jinja2>=3.1.4",
+  "openpyxl>=3.1.5",
+  "pillow>=10.4.0",
+  "biotite>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+pdf = ["weasyprint>=62.0"]
+metabolism = ["cobra>=0.29.0"]
+assembly = ["dnaweaver>=1.0.0"]
+
+[tool.setuptools]
+py-modules = ["app"]
+packages = ["core", "adapters", "ui"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --basetemp=workspace/tmp/pytest"
+markers = [
+  "slow: tests that invoke optional external tools",
+  "ui: Streamlit AppTest smoke tests",
+]
+# Keep every temporary file inside the project root.
+cache_dir = "workspace/tmp/pytest-cache"
+tmp_path_retention_policy = "failed"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = [".venv", "workspace", ".tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
